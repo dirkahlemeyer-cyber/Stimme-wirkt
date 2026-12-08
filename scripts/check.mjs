@@ -16,11 +16,11 @@ for(const value of ['pricing-price','€ netto','300 Gesprächsminuten inklusive
   if(!index.includes(value)) throw new Error(`index.html is missing: ${value}`);
 }
 const impressum=await readFile(new URL('../impressum.html',import.meta.url),'utf8');
-if(!impressum.includes('D. Ahlemeyer')||!impressum.includes('support@stimmewirkt.de')) throw new Error('Impressum contact or provider is incomplete');
+if(!impressum.includes('Dirk Ahlemeyer')||!impressum.includes('support@stimmewirkt.de')) throw new Error('Impressum contact or provider is incomplete');
 if(/Inhaber|Einzelunternehmer|DA-Marketing/i.test(impressum)) throw new Error('Impressum contains a removed provider label');
 const privacy=await readFile(new URL('../datenschutz.html',import.meta.url),'utf8');
-if(!privacy.includes('datenschutz@stimmewirkt.de')) throw new Error('Datenschutz contact is incomplete');
-if(!privacy.includes('Freiwillige Mara-Demo')||!privacy.includes('OpenAI')) throw new Error('Datenschutz does not explain the Mara audio path');
+if(!privacy.includes('support@stimmewirkt.de')) throw new Error('Datenschutz contact is incomplete');
+if(!privacy.includes('Freiwillige Mara-Demo')||!privacy.includes('KI-Anbieter (Name auf Anfrage)')) throw new Error('Datenschutz does not explain the Mara audio path');
 const faq=await readFile(new URL('../faq.html',import.meta.url),'utf8');
 if((faq.match(/<details/g)||[]).length<30||!faq.includes('demselben bestätigten Wissensstand')||!faq.includes('faq-mara-cta')||!faq.includes('Sprechen Sie mit Mara')) throw new Error('FAQ is incomplete or not linked to the shared knowledge status');
 const avv=await readFile(new URL('../avv.html',import.meta.url),'utf8');
